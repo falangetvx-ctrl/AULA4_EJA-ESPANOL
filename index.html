@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clase 04 — Mi Cuerpo (Lúdico • EF)</title>
+
+  <!-- =========================================================
+       ✅ INÍCIO — ESTILOS (CSS)
+       - Padrão premium (Aulas 1, 2 e 3)
+       - Cards, chips, feedback, jogos e certificado
+       ========================================================= -->
+  <style>
+    :root{
+      /* Tema saúde/corpo */
+      --health-blue:#00acc1;
+      --heart-red:#ff5252;
+      --skin-tone:#ffccbc;
+      --bg-body:#e0f7fa;
+
+      /* Padrão premium */
+      --primary:#FF5733;
+      --secondary:#3357FF;
+      --success:#28B463;
+      --highlight:#FFC300;
+
+      --bg:#f4f7f6;
+      --paper:#ffffff;
+      --txt:#333;
+      --soft:#f1f5f9;
+
+      --shadow: 0 10px 25px rgba(0,0,0,.10);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, var(--bg-body), var(--bg));
+      margin:0;
+      padding:20px;
+      color:var(--txt);
+    }
+
+    /* =========================================================
+       ✅ CONTAINER
+       ========================================================= */
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 28px;
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    h1{
+      text-align:center;
+      color: var(--health-blue);
+      margin: 0 0 10px 0;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin:0 0 18px 0;
+      color:#555;
+      font-weight:700;
+    }
+
+    /* =========================================================
+       ✅ BARRA DE PROGRESSO
+       ========================================================= */
+    .progressWrap{
+      background:#e9eef6;
+      border-radius: 999px;
+      overflow:hidden;
+      margin: 14px 0 22px 0;
+      border: 2px solid #d7e2f1;
+    }
+    .progressBar{
+      width:0%;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, var(--health-blue), var(--secondary));
+      color:#fff;
+      font-weight:1000;
+      text-align:center;
+      transition: .25s ease;
+      white-space:nowrap;
+    }
+
+    /* =========================================================
+       ✅ INTRO (caixa lúdica)
+       ========================================================= */
+    .caixa-ludica{
+      background-color:#e8f5e9;
+      border: 4px solid var(--health-blue);
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+    .introTitle{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .introTitle span{ font-size:44px; }
+    .introTitle h2{
+      margin:0;
+      color:#007c91;
+      font-size:1.25rem;
+    }
+
+    .miniNote{
+      font-size:.95rem;
+      background:#fff7ed;
+      border:2px solid #fed7aa;
+      padding: 10px;
+      border-radius: 14px;
+      margin-top: 10px;
+      line-height:1.35;
+    }
+
+    /* =========================================================
+       ✅ REGISTRO
+       ========================================================= */
+    .registro{
+      background:#eee;
+      padding:18px;
+      border-radius: 14px;
+      margin: 12px 0 22px 0;
+      border-left: 6px solid var(--secondary);
+    }
+    .registro h3{ margin:0 0 10px 0; }
+
+    input, select{
+      width:100%;
+      padding: 10px;
+      margin: 10px 0;
+      border:1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      background:#fff;
+    }
+
+    /* =========================================================
+       ✅ SEÇÕES (cards)
+       ========================================================= */
+    .section{
+      margin: 16px 0 24px 0;
+      padding: 18px;
+      border: 2px dashed #ddd;
+      border-radius: 16px;
+      background:#fff;
+    }
+
+    .section h2{
+      margin:0 0 10px 0;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .chip{
+      display:inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight:1000;
+      color:#fff;
+      font-size: .95rem;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    /* =========================================================
+       ✅ BOTÕES
+       ========================================================= */
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight:900;
+      transition: .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-audio{ background: var(--secondary); color:#fff; }
+    .btn-check{ background: var(--success); color:#fff; }
+    .btn-reset{ background:#111827; color:#fff; }
+    .btn-blue{ background: var(--health-blue); color:#fff; }
+    .btn-gold{ background: var(--highlight); color:#111; border: 2px solid #f59e0b; }
+
+    /* =========================================================
+       ✅ FEEDBACK
+       ========================================================= */
+    .feedback{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      display:none;
+      font-weight:900;
+    }
+    .ok{ background:#dcfce7; border:2px solid #22c55e; color:#14532d; }
+    .bad{ background:#fee2e2; border:2px solid #ef4444; color:#7f1d1d; }
+
+    /* =========================================================
+       ✅ ROBÔ / PARTES DO CORPO
+       ========================================================= */
+    .robotArea{
+      text-align:center;
+      background:#f1f1f1;
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px solid #e5e7eb;
+    }
+
+    .parte-corpo{
+      display:inline-block;
+      margin: 8px;
+      padding: 12px;
+      background:#fff;
+      border: 3px solid #ccc;
+      border-radius: 16px;
+      cursor:pointer;
+      transition:.18s ease;
+      width: 160px;
+      user-select:none;
+    }
+    .parte-corpo:hover{
+      border-color: var(--health-blue);
+      background:#e0f7fa;
+      transform: translateY(-3px);
+    }
+    .icone-corpo{ font-size: 52px; display:block; margin-bottom: 6px; }
+
+    .scanner{
+      background:#111;
+      color:#00ff00;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: "Courier New", monospace;
+      margin-top: 12px;
+      min-height: 52px;
+      border: 2px solid rgba(255,255,255,.12);
+      text-align:left;
+    }
+
+    /* =========================================================
+       ✅ SOPA DE LETRAS (seleção de letras)
+       - Grade clicável
+       ========================================================= */
+    .sopaWrap{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(8, 44px);
+      gap:8px;
+      justify-content:center;
+      background:#fff;
+      padding: 12px;
+      border-radius: 16px;
+      border:2px solid #e5e7eb;
+    }
+
+    .cell{
+      width:44px;
+      height:44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--highlight);
+      font-weight:1000;
+      border-radius: 10px;
+      cursor:pointer;
+      user-select:none;
+      transition:.12s ease;
+      border:2px solid rgba(0,0,0,.08);
+    }
+    .cell.on{
+      background: var(--success);
+      color:#fff;
+      transform: translateY(-1px);
+    }
+
+    .targets{
+      flex:1;
+      min-width: 280px;
+      background: var(--soft);
+      border: 3px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .targets h3{ margin:0 0 10px 0; }
+    .foundList{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .tag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight:1000;
+      background:#fff;
+      border:2px solid #dbeafe;
+    }
+    .tag.ok{
+      background:#dcfce7;
+      border-color:#22c55e;
+      color:#14532d;
+    }
+
+    .currentPick{
+      margin-top:10px;
+      background:#fff;
+      border:2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 10px;
+      font-weight:1000;
+      min-height: 44px;
+    }
+
+    /* =========================================================
+       ✅ LIGAR (palavra -> emoji)
+       - Clique na palavra e depois no emoji
+       ========================================================= */
+    .matchWrap{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .matchCol{
+      flex:1;
+      min-width: 280px;
+      border:2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+      background:#fff;
+    }
+    .matchItem{
+      padding: 12px;
+      border-radius: 14px;
+      border:2px solid #e5e7eb;
+      margin: 8px 0;
+      cursor:pointer;
+      font-weight:1000;
+      user-select:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+    .matchItem:hover{ background:#f8fafc; }
+    .matchItem.selected{
+      border-color: var(--secondary);
+      background:#e8eefc;
+    }
+    .matchItem.done{
+      border-color: var(--success);
+      background:#dcfce7;
+      color:#14532d;
+    }
+    .bigEmoji{ font-size: 30px; }
+
+    /* =========================================================
+       ✅ QUIZ
+       ========================================================= */
+    .quizOption{
+      display:block;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #e5e7eb;
+      margin: 8px 0;
+      cursor:pointer;
+      background:#fff;
+      font-weight:900;
+    }
+    .quizOption:hover{ background:#f8fafc; }
+    .quizOption.correct{ border-color:#22c55e; background:#dcfce7; }
+    .quizOption.wrong{ border-color:#ef4444; background:#fee2e2; }
+
+    /* =========================================================
+       ✅ MEMÓRIA
+       ========================================================= */
+    .memoryGrid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
+      gap:10px;
+      margin-top: 10px;
+      user-select:none;
+    }
+    .card{
+      background:#111827;
+      color:#fff;
+      border-radius: 16px;
+      padding: 18px 0;
+      text-align:center;
+      font-size: 26px;
+      cursor:pointer;
+      font-weight:1000;
+    }
+    .card.revealed{
+      background:#fff;
+      color:#111827;
+      border:2px solid #e5e7eb;
+    }
+    .card.matched{
+      background: var(--success);
+      color:#fff;
+    }
+
+    /* =========================================================
+       ✅ BOTÃO FINAL + CERTIFICADO
+       ========================================================= */
+    .btn-finalizar{
+      background: #2e7d32;
+      color:#fff;
+      width:100%;
+      padding: 18px;
+      border:none;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 1000;
+      cursor:pointer;
+      margin-top: 8px;
+    }
+    .btn-finalizar:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+    }
+
+    #certificado{
+      display:none;
+      text-align:center;
+      border: 10px double var(--health-blue);
+      padding: 28px;
+      margin-top: 20px;
+      background:#fff;
+      border-radius: 16px;
+    }
+
+    /* =========================================================
+       ✅ IMPRESSÃO (opcional)
+       ========================================================= */
+    @media print{
+      body{ background:#fff; padding:0; }
+      .container{ box-shadow:none; border-radius:0; }
+      .progressWrap, #btnFinalizar, .btn, .registro, .miniNote { display:none !important; }
+    }
+  </style>
+  <!-- =========================================================
+       ✅ FIM — ESTILOS (CSS)
+       ========================================================= -->
+</head>
+
+<body>
+  <!-- =========================================================
+       ✅ INÍCIO — HTML / ESTRUTURA DA AULA 4
+       ========================================================= -->
+  <div class="container">
+
+    <!-- =========================================================
+         ✅ TÍTULO + SUBTÍTULO
+         ========================================================= -->
+    <h1>🧘 Clase 04: Conociendo mi Cuerpo</h1>
+    <p class="subtitle">Aula lúdica premium • Ensino Fundamental • AEE friendly ✅</p>
+
+    <!-- =========================================================
+         ✅ PROGRESSO
+         ========================================================= -->
+    <div class="progressWrap" aria-label="Progresso da aula">
+      <div id="progressBar" class="progressBar">Progresso: 0%</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ INTRO
+         ========================================================= -->
+    <div class="caixa-ludica">
+      <div class="introTitle">
+        <span>💪</span>
+        <h2>Meu corpo, minha casa!</h2>
+      </div>
+
+      <p style="font-size:1.06rem; line-height:1.55; margin:0;">
+        <b>Vamos conhecer as partes do corpo!</b> Isso ajuda a cuidar da saúde e falar como nos sentimos. <br><br>
+        ⭐ <b>Dica de Ouro:</b> no espanhol, a letra <b>Z</b> (como em <i>Cabeza</i>) pode soar como <b>S</b>.
+        Parece um “soprinho”! 🌬️
+      </p>
+
+      <div class="miniNote">
+        🎯 Meta da aula: aprender nomes do corpo e dizer: <b>Me duele...</b> (Dói em mim...).
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ REGISTRO
+         ========================================================= -->
+    <div class="registro">
+      <h3>📝 Registro de Estudiante</h3>
+      <input type="text" id="nome" placeholder="Seu Nome Completo" />
+      <input type="text" id="escola" placeholder="Nome da Escola" />
+      <input type="text" id="turma" placeholder="Sua Turma (Ex: 6º A)" />
+      <div class="miniNote">🔐 O certificado só libera quando completar todas as atividades.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 1 — ROBÔ + SCANNER (escutar nomes)
+         ========================================================= -->
+    <div class="section" id="sec1">
+      <h2>
+        1. <span class="chip" style="background:var(--health-blue);">ROBÔ</span> 🤖
+      </h2>
+
+      <p>Clique nas partes do corpo para o robô “aprender” e o scanner registrar:</p>
+
+      <div class="robotArea">
+        <div class="parte-corpo" onclick="ativarParte('La cabeza', '🤯', 'cabeza')">
+          <span class="icone-corpo">🤯</span>
+          <b>Cabeza</b>
+        </div>
+
+        <div class="parte-corpo" onclick="ativarParte('El corazón', '❤️', 'corazon')">
+          <span class="icone-corpo">❤️</span>
+          <b>Corazón</b>
+        </div>
+
+        <div class="parte-corpo" onclick="ativarParte('La mano', '✋', 'mano')">
+          <span class="icone-corpo">✋</span>
+          <b>Mano</b>
+        </div>
+
+        <div class="parte-corpo" onclick="ativarParte('El pie', '🦶', 'pie')">
+          <span class="icone-corpo">🦶</span>
+          <b>Pie</b>
+        </div>
+
+        <div class="parte-corpo" onclick="ativarParte('Los ojos', '👀', 'ojos')">
+          <span class="icone-corpo">👀</span>
+          <b>Ojos</b>
+        </div>
+
+        <div class="parte-corpo" onclick="ativarParte('La boca', '👄', 'boca')">
+          <span class="icone-corpo">👄</span>
+          <b>Boca</b>
+        </div>
+      </div>
+
+      <div class="scanner" id="status-scanner">> Aguardando comando do robô...</div>
+
+      <div id="fb-robo-ok" class="feedback ok">✅ Robô treinado! Você ativou várias partes do corpo.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 2 — ESCUTAR ÁUDIO (obrigatória)
+         ========================================================= -->
+    <div class="section" id="sec2">
+      <h2>
+        2. <span class="chip" style="background:var(--secondary);">ESCUCHAR</span> 🔊
+      </h2>
+
+      <p>Clique para ouvir e repetir (bem devagar):</p>
+
+      <div class="row">
+        <button class="btn btn-audio" onclick="speakES('Cabeza'); markListen()">🔊 Cabeza</button>
+        <button class="btn btn-audio" onclick="speakES('Mano'); markListen()">🔊 Mano</button>
+        <button class="btn btn-audio" onclick="speakES('Pie'); markListen()">🔊 Pie</button>
+        <button class="btn btn-audio" onclick="speakES('Corazón'); markListen()">🔊 Corazón</button>
+      </div>
+
+      <div class="miniNote">
+        💬 Frase de dor: <b>Me duele...</b> = “Está doendo...”
+      </div>
+
+      <div class="row">
+        <button class="btn btn-gold" onclick="speakES('Me duele la cabeza'); markListen()">🤕 Me duele la cabeza</button>
+        <button class="btn btn-gold" onclick="speakES('Me duele el pie'); markListen()">🦶 Me duele el pie</button>
+        <button class="btn btn-gold" onclick="speakES('Me duele la mano'); markListen()">✋ Me duele la mano</button>
+      </div>
+
+      <div id="fb-listen-ok" class="feedback ok">✅ Muito bem! Você praticou o áudio!</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 3 — SOPA DE LETRAS (obrigatória)
+         - Objetivo: encontrar CABEZA, MANO, PIE, OJOS
+         - Modo simples: clique em letras para formar a palavra e confirmar
+         ========================================================= -->
+    <div class="section" id="sec3">
+      <h2>
+        3. <span class="chip" style="background:var(--highlight); color:#111;">SOPA</span> 🔎
+      </h2>
+
+      <p>Clique nas letras para formar uma palavra. Depois clique em <b>Conferir</b>.</p>
+
+      <div class="sopaWrap">
+        <!-- Grade 8x8 -->
+        <div class="grid" id="sopaGrid" aria-label="Sopa de letras 8 por 8"></div>
+
+        <!-- Alvos e status -->
+        <div class="targets">
+          <h3>🎯 Encontre:</h3>
+          <div class="foundList" id="foundList"></div>
+
+          <div class="currentPick" id="currentPick">Sua palavra: (vazia)</div>
+
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-check" onclick="checkSopa()">✅ Conferir</button>
+            <button class="btn btn-reset" onclick="resetSopa()">♻️ Limpar seleção</button>
+          </div>
+
+          <div id="fb-sopa-ok" class="feedback ok">✅ Boa! Você encontrou palavras na sopa!</div>
+          <div id="fb-sopa-bad" class="feedback bad">⚠️ Essa palavra não está na lista. Tente outra.</div>
+
+          <div class="miniNote">
+            Dica: tente formar exatamente: <b>CABEZA</b>, <b>MANO</b>, <b>PIE</b>, <b>OJOS</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 4 — LIGAR (obrigatória)
+         - Clique na palavra (espanhol) e depois no emoji certo
+         ========================================================= -->
+    <div class="section" id="sec4">
+      <h2>
+        4. <span class="chip" style="background:#8b5cf6;">LIGAR</span> 🔗
+      </h2>
+
+      <p>1) Clique na palavra. 2) Clique no emoji correto. (Faça todos!)</p>
+
+      <div class="matchWrap">
+        <!-- Coluna palavras -->
+        <div class="matchCol">
+          <b>📝 Palavras</b>
+
+          <div class="matchItem" data-type="word" data-key="cabeza" onclick="selectMatch(this)">
+            CABEZA <span>—</span>
+          </div>
+          <div class="matchItem" data-type="word" data-key="mano" onclick="selectMatch(this)">
+            MANO <span>—</span>
+          </div>
+          <div class="matchItem" data-type="word" data-key="pie" onclick="selectMatch(this)">
+            PIE <span>—</span>
+          </div>
+          <div class="matchItem" data-type="word" data-key="corazon" onclick="selectMatch(this)">
+            CORAZÓN <span>—</span>
+          </div>
+        </div>
+
+        <!-- Coluna emojis -->
+        <div class="matchCol">
+          <b>🖼️ Emojis</b>
+
+          <div class="matchItem" data-type="pic" data-key="mano" onclick="selectMatch(this)">
+            <span class="bigEmoji">✋</span> Mano
+          </div>
+          <div class="matchItem" data-type="pic" data-key="corazon" onclick="selectMatch(this)">
+            <span class="bigEmoji">❤️</span> Corazón
+          </div>
+          <div class="matchItem" data-type="pic" data-key="pie" onclick="selectMatch(this)">
+            <span class="bigEmoji">🦶</span> Pie
+          </div>
+          <div class="matchItem" data-type="pic" data-key="cabeza" onclick="selectMatch(this)">
+            <span class="bigEmoji">🤯</span> Cabeza
+          </div>
+        </div>
+      </div>
+
+      <div id="fb-link-ok" class="feedback ok">✅ Você ligou tudo corretamente!</div>
+      <div id="fb-link-bad" class="feedback bad">❌ Não combinou. Tente novamente.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 5 — QUIZ (rápido)
+         ========================================================= -->
+    <div class="section" id="sec5">
+      <h2>
+        5. <span class="chip" style="background:#0ea5e9;">QUIZ</span> 🧠
+      </h2>
+
+      <p><b>Pergunta:</b> O que significa <b>Pie</b>?</p>
+
+      <div class="quizOption" onclick="answerQuiz(this, false)">A) Mão ✋</div>
+      <div class="quizOption" onclick="answerQuiz(this, true)">B) Pé 🦶</div>
+      <div class="quizOption" onclick="answerQuiz(this, false)">C) Cabeça 🤯</div>
+
+      <div id="fb-quiz-ok" class="feedback ok">✅ Isso! “Pie” é pé.</div>
+      <div id="fb-quiz-bad" class="feedback bad">❌ Quase! Tente outra opção.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 6 — MEMÓRIA (emoji x palavra)
+         ========================================================= -->
+    <div class="section" id="sec6">
+      <h2>
+        6. <span class="chip" style="background:#16a34a;">MEMÓRIA</span> 🃏
+      </h2>
+
+      <p>Encontre os pares (emoji + palavra):</p>
+      <div class="memoryGrid" id="memoryGrid"></div>
+      <div id="fb-mem-ok" class="feedback ok">✅ Você completou o jogo da memória!</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ ATIVIDADE 7 — ESCRITA GUIADA
+         ========================================================= -->
+    <div class="section" id="sec7">
+      <h2>
+        7. <span class="chip" style="background:#111827;">ESCRIBIR</span> ✍️
+      </h2>
+
+      <div class="miniNote">
+        ✅ Modelo: <b>Me duele la cabeza</b> / <b>Me duele el pie</b>
+      </div>
+
+      <label><b>Digite uma frase começando com “Me duele”:</b></label>
+      <input id="writeLine" type="text" placeholder='Digite: "Me duele ..."' />
+
+      <div class="row">
+        <button class="btn btn-audio" onclick="speakES('Me duele la cabeza')">🔊 Ouvir exemplo</button>
+        <button class="btn btn-check" onclick="checkWriting()">✅ Conferir</button>
+      </div>
+
+      <div id="fb-write-ok" class="feedback ok">✅ Perfeito! Sua frase começa com “Me duele”.</div>
+      <div id="fb-write-bad" class="feedback bad">⚠️ Tente começar com <b>Me duele</b>.</div>
+    </div>
+
+    <!-- =========================================================
+         ✅ BOTÃO FINAL (libera só com 100%)
+         ========================================================= -->
+    <button id="btnFinalizar" class="btn-finalizar" onclick="gerarCertificado()" disabled>
+      🔒 Complete as atividades para liberar o certificado
+    </button>
+
+    <!-- =========================================================
+         ✅ CERTIFICADO
+         ========================================================= -->
+    <div id="certificado">
+      <h1 style="color:var(--health-blue); margin-top:0;">🩺 CERTIFICADO DE SALUD</h1>
+      <p>Certificamos que</p>
+      <h2 id="cert-nome" style="text-decoration: underline;"></h2>
+      <p>concluiu com sucesso a <b>Clase 04</b> — Mi Cuerpo na escola</p>
+      <h3 id="cert-escola"></h3>
+      <p>Turma: <span id="cert-turma"></span></p>
+      <hr>
+      <p><strong>✅ Agora sabe falar sobre partes do corpo e como está se sentindo!</strong></p>
+      <p>📅 <span id="data"></span></p>
+
+      <div style="font-size:56px;">🏃‍♂️💪🧠❤️✨</div>
+
+      <div class="row" style="justify-content:center; margin-top:14px;">
+        <button class="btn btn-blue" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+      </div>
+    </div>
+
+  </div>
+  <!-- =========================================================
+       ✅ FIM — HTML / ESTRUTURA DA AULA 4
+       ========================================================= -->
+
+  <!-- =========================================================
+       ✅ INÍCIO — JAVASCRIPT (LÓGICA)
+       - Narração
+       - Progresso
+       - Robô
+       - Escutar áudio
+       - Sopa de letras
+       - Ligar
+       - Quiz
+       - Memória
+       - Escrita
+       - Certificado
+       ========================================================= -->
+  <script>
+    /* =========================================================
+       ✅ 0) ESTADO / PROGRESSO
+       ========================================================= */
+    const done = {
+      robo:false,
+      listen:false,
+      sopa:false,
+      ligar:false,
+      quiz:false,
+      memory:false,
+      writing:false
+    };
+    const TOTAL = Object.keys(done).length;
+
+    function complete(key){
+      if(!done[key]){
+        done[key] = true;
+        updateProgress();
+      }
+    }
+
+    function updateProgress(){
+      const doneCount = Object.values(done).filter(Boolean).length;
+      const pct = Math.round((doneCount / TOTAL) * 100);
+
+      const bar = document.getElementById("progressBar");
+      bar.style.width = pct + "%";
+      bar.textContent = "Progresso: " + pct + "%";
+
+      const btn = document.getElementById("btnFinalizar");
+      if(pct === 100){
+        btn.disabled = false;
+        btn.textContent = "🎓 FINALIZAR CHECK-UP (LIBERAR CERTIFICADO)";
+      }
+    }
+
+    /* =========================================================
+       ✅ 1) NARRAÇÃO EM ESPANHOL
+       ========================================================= */
+    function speakES(texto){
+      const msg = new SpeechSynthesisUtterance();
+      msg.text = texto;
+      msg.lang = "es-ES";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(msg);
+    }
+
+    /* =========================================================
+       ✅ 2) ROBÔ (scanner)
+       - Completa quando ativar 4+ partes
+       ========================================================= */
+    const roboSet = new Set();
+
+    function ativarParte(nome, emoji, key){
+      speakES(nome);
+
+      const scanner = document.getElementById("status-scanner");
+      scanner.innerHTML = `> ATIVANDO: ${nome} ${emoji}... OK!`;
+      scanner.style.color = "#00ff00";
+
+      roboSet.add(key);
+
+      if(roboSet.size >= 4){
+        document.getElementById("fb-robo-ok").style.display = "block";
+        complete("robo");
+      }
+    }
+
+    /* =========================================================
+       ✅ 3) ESCUTAR ÁUDIO
+       - Marca concluído ao clicar em qualquer botão
+       ========================================================= */
+    function markListen(){
+      document.getElementById("fb-listen-ok").style.display = "block";
+      complete("listen");
+    }
+
+    /* =========================================================
+       ✅ 4) SOPA DE LETRAS
+       - Grade fixa 8x8
+       - Seleção por clique (monta palavra)
+       - Conferir se a palavra é alvo
+       ========================================================= */
+    const sopaTargets = ["CABEZA","MANO","PIE","OJOS"];
+    const sopaFound = new Set();
+
+    /* Grade (8x8) — letras predefinidas (simples e estável) */
+    const sopaMatrix = [
+      ["C","A","B","E","Z","A","R","T"],
+      ["M","A","N","O","L","P","Q","S"],
+      ["O","J","O","S","X","Y","Z","A"],
+      ["P","I","E","B","C","D","E","F"],
+      ["H","G","H","I","J","K","L","M"],
+      ["N","O","P","Q","R","S","T","U"],
+      ["V","W","X","Y","Z","A","B","C"],
+      ["D","E","F","G","H","I","J","K"]
+    ];
+
+    let currentWord = "";
+    let currentCells = [];
+
+    function renderTargets(){
+      const list = document.getElementById("foundList");
+      list.innerHTML = "";
+      sopaTargets.forEach(w=>{
+        const span = document.createElement("span");
+        span.className = "tag" + (sopaFound.has(w) ? " ok" : "");
+        span.textContent = w;
+        list.appendChild(span);
+      });
+    }
+
+    function renderSopa(){
+      const grid = document.getElementById("sopaGrid");
+      grid.innerHTML = "";
+
+      sopaMatrix.forEach((row, r)=>{
+        row.forEach((ch, c)=>{
+          const div = document.createElement("div");
+          div.className = "cell";
+          div.textContent = ch;
+          div.dataset.r = r;
+          div.dataset.c = c;
+
+          div.addEventListener("click", ()=>{
+            /* toggle simples: se já está selecionado, desmarca */
+            if(div.classList.contains("on")){
+              div.classList.remove("on");
+              // remove uma ocorrência dessa célula do array
+              currentCells = currentCells.filter(x => !(x.r===r && x.c===c));
+              rebuildWordFromCells();
+            }else{
+              div.classList.add("on");
+              currentCells.push({r,c,ch});
+              currentWord += ch;
+              updateCurrentPick();
+            }
+          });
+
+          grid.appendChild(div);
+        });
+      });
+
+      renderTargets();
+      updateCurrentPick();
+    }
+
+    function rebuildWordFromCells(){
+      /* reconstrução simples: junta na ordem em que ficaram no array */
+      currentWord = currentCells.map(x=>x.ch).join("");
+      updateCurrentPick();
+    }
+
+    function updateCurrentPick(){
+      const box = document.getElementById("currentPick");
+      box.textContent = currentWord ? ("Sua palavra: " + currentWord) : "Sua palavra: (vazia)";
+    }
+
+    function resetSopa(){
+      document.getElementById("fb-sopa-ok").style.display = "none";
+      document.getElementById("fb-sopa-bad").style.display = "none";
+
+      currentWord = "";
+      currentCells = [];
+      document.querySelectorAll(".cell").forEach(c=> c.classList.remove("on"));
+      updateCurrentPick();
+    }
+
+    function checkSopa(){
+      const ok = document.getElementById("fb-sopa-ok");
+      const bad = document.getElementById("fb-sopa-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      const w = (currentWord || "").toUpperCase().trim();
+
+      if(sopaTargets.includes(w) && !sopaFound.has(w)){
+        sopaFound.add(w);
+        ok.style.display = "block";
+        speakES(w.toLowerCase());
+        renderTargets();
+        resetSopa(); /* limpa seleção após achar */
+      }else{
+        bad.style.display = "block";
+      }
+
+      /* completa quando encontrar 3+ palavras */
+      if(sopaFound.size >= 3){
+        complete("sopa");
+      }
+    }
+
+    renderSopa();
+
+    /* =========================================================
+       ✅ 5) LIGAR (match)
+       - Seleciona uma palavra e um emoji
+       - Se as chaves forem iguais => acerto
+       - Completa quando acertar todas (4)
+       ========================================================= */
+    let selectedWord = null;
+    let selectedPic = null;
+    let linkHits = 0;
+
+    function clearSelections(){
+      document.querySelectorAll(".matchItem").forEach(i=> i.classList.remove("selected"));
+      selectedWord = null;
+      selectedPic = null;
+    }
+
+    function selectMatch(el){
+      const type = el.dataset.type;
+
+      /* ignora se já está concluído */
+      if(el.classList.contains("done")) return;
+
+      /* seleciona */
+      document.querySelectorAll(`.matchItem[data-type="${type}"]`).forEach(x=> x.classList.remove("selected"));
+      el.classList.add("selected");
+
+      if(type === "word") selectedWord = el;
+      if(type === "pic")  selectedPic = el;
+
+      /* tenta combinar se os dois estiverem selecionados */
+      if(selectedWord && selectedPic){
+        const keyW = selectedWord.dataset.key;
+        const keyP = selectedPic.dataset.key;
+
+        document.getElementById("fb-link-ok").style.display = "none";
+        document.getElementById("fb-link-bad").style.display = "none";
+
+        if(keyW === keyP){
+          selectedWord.classList.add("done");
+          selectedPic.classList.add("done");
+          linkHits += 1;
+
+          speakES(keyW);
+
+          if(linkHits >= 4){
+            document.getElementById("fb-link-ok").style.display = "block";
+            complete("ligar");
+          }
+        }else{
+          document.getElementById("fb-link-bad").style.display = "block";
+        }
+
+        clearSelections();
+      }
+    }
+
+    /* =========================================================
+       ✅ 6) QUIZ
+       ========================================================= */
+    function answerQuiz(el, isCorrect){
+      const ok = document.getElementById("fb-quiz-ok");
+      const bad = document.getElementById("fb-quiz-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      document.querySelectorAll(".quizOption").forEach(o=>{
+        o.classList.remove("correct","wrong");
+      });
+
+      if(isCorrect){
+        el.classList.add("correct");
+        ok.style.display = "block";
+        complete("quiz");
+        speakES("Pie");
+      }else{
+        el.classList.add("wrong");
+        bad.style.display = "block";
+      }
+    }
+
+    /* =========================================================
+       ✅ 7) MEMÓRIA (emoji x palavra)
+       - Pares: 🤯 cabeza, ❤️ corazón, ✋ mano, 🦶 pie
+       ========================================================= */
+    const memPairs = [
+      {face:"🤯", match:"cabeza"},
+      {face:"cabeza", match:"cabeza"},
+      {face:"❤️", match:"corazon"},
+      {face:"corazón", match:"corazon"},
+      {face:"✋", match:"mano"},
+      {face:"mano", match:"mano"},
+      {face:"🦶", match:"pie"},
+      {face:"pie", match:"pie"},
+    ];
+
+    function shuffle(arr){
+      return arr.map(v=> ({v, r:Math.random()}))
+                .sort((a,b)=> a.r-b.r)
+                .map(o=> o.v);
+    }
+
+    let memFirst = null;
+    let memLock = false;
+    let memMatched = 0;
+
+    function buildMemory(){
+      const grid = document.getElementById("memoryGrid");
+      grid.innerHTML = "";
+
+      memFirst = null;
+      memLock = false;
+      memMatched = 0;
+
+      const deck = shuffle([...memPairs]);
+
+      deck.forEach(item=>{
+        const div = document.createElement("div");
+        div.className = "card";
+        div.textContent = "❓";
+        div.dataset.face = item.face;
+        div.dataset.match = item.match;
+        div.dataset.state = "hidden";
+        grid.appendChild(div);
+
+        div.addEventListener("click", ()=> onMemoryClick(div));
+      });
+    }
+
+    function onMemoryClick(card){
+      if(memLock) return;
+      if(card.dataset.state === "matched") return;
+      if(card.dataset.state === "revealed") return;
+
+      card.dataset.state = "revealed";
+      card.classList.add("revealed");
+      card.textContent = card.dataset.face;
+
+      if(!memFirst){
+        memFirst = card;
+        return;
+      }
+
+      memLock = true;
+      const same = memFirst.dataset.match === card.dataset.match;
+
+      if(same){
+        setTimeout(()=>{
+          memFirst.dataset.state = "matched";
+          card.dataset.state = "matched";
+          memFirst.classList.add("matched");
+          card.classList.add("matched");
+
+          memMatched += 1;
+          speakES(card.dataset.match);
+
+          memFirst = null;
+          memLock = false;
+
+          if(memMatched === 4){
+            document.getElementById("fb-mem-ok").style.display = "block";
+            complete("memory");
+            speakES("Excelente.");
+          }
+        }, 250);
+      }else{
+        setTimeout(()=>{
+          memFirst.dataset.state = "hidden";
+          card.dataset.state = "hidden";
+          memFirst.classList.remove("revealed");
+          card.classList.remove("revealed");
+          memFirst.textContent = "❓";
+          card.textContent = "❓";
+          memFirst = null;
+          memLock = false;
+        }, 700);
+      }
+    }
+
+    buildMemory();
+
+    /* =========================================================
+       ✅ 8) ESCRITA (Me duele...)
+       ========================================================= */
+    function checkWriting(){
+      const t = (document.getElementById("writeLine").value || "").trim();
+      const ok = document.getElementById("fb-write-ok");
+      const bad = document.getElementById("fb-write-bad");
+      ok.style.display = "none";
+      bad.style.display = "none";
+
+      const low = t.toLowerCase();
+
+      if(low.startsWith("me duele")){
+        ok.style.display = "block";
+        complete("writing");
+        speakES(t);
+      }else{
+        bad.style.display = "block";
+      }
+    }
+
+    /* =========================================================
+       ✅ 9) CERTIFICADO
+       ========================================================= */
+    function gerarCertificado(){
+      const nome = document.getElementById("nome").value.trim();
+      const escola = document.getElementById("escola").value.trim();
+      const turma = document.getElementById("turma").value.trim();
+
+      if(!nome || !escola){
+        alert("Por favor, preencha seu nome e escola!");
+        return;
+      }
+
+      document.getElementById("cert-nome").innerText = nome;
+      document.getElementById("cert-escola").innerText = escola;
+      document.getElementById("cert-turma").innerText = turma || "-";
+      document.getElementById("data").innerText = new Date().toLocaleDateString("pt-BR");
+
+      document.getElementById("certificado").style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior:"smooth" });
+
+      speakES("¡Salud para todos! Muy bien.");
+    }
+
+    /* =========================================================
+       ✅ 10) INICIAR PROGRESSO
+       ========================================================= */
+    updateProgress();
+
+    /* =========================================================
+       ✅ 11) TRAVA DO BOTÃO FINAL (100%)
+       - É atualizada pelo updateProgress()
+       ========================================================= */
+    /* (Sem código extra aqui, só comentário) */
+  </script>
+  <!-- =========================================================
+       ✅ FIM — JAVASCRIPT (LÓGICA)
+       ========================================================= -->
+</body>
+</html>
